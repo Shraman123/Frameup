@@ -6,3 +6,7 @@ dist
 
 .vercel
 .env*
+
+# gallery working images (regenerate from boards.html)
+gallery/*.png
+gallery/*.jpg
