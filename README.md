@@ -1,32 +1,49 @@
-# React + TypeScript + Vite
+# Frameup
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+**Beautiful screenshots, sized for where you post them.**
 
-Currently, two official plugins are available:
+Live: [frameup-brown.vercel.app](https://frameup-brown.vercel.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Drop in a raw screenshot and get a share-ready image in seconds — gradient
+backgrounds, padding, shadow, corner radius, a browser frame — then export a PNG
+sized exactly for wherever it's going.
 
-## React Compiler
+Everything runs on `<canvas>` in your browser. No upload, no account, no server.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## What makes it different
 
-## Expanding the Oxlint configuration
+One-click **destination presets** that set the exact export dimensions:
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+| Preset          | Size            |
+| --------------- | --------------- |
+| Product Hunt    | 1270 × 760      |
+| X / OG card     | 1600 × 838      |
+| GitHub README   | 1280 × 640      |
+| Square          | 1:1             |
+| Landscape       | 16:9            |
+| Portrait        | 4:5             |
+| Dribbble        | 2000 × 1500     |
+| Auto            | fits the image  |
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+Plus: mesh / linear / solid / from-image / custom backgrounds, transparent mode,
+macOS and plain browser frames with optional address-bar text, adjustable
+padding / radius / shadow, 1×–3× export, copy-to-clipboard, and settings that
+persist between visits.
+
+## Develop
+
+```bash
+pnpm install
+pnpm dev       # http://localhost:5173
+pnpm build     # -> dist/
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Stack
+
+Vite + React + TypeScript, plain CSS. The compositing logic in
+[`src/lib/render.ts`](src/lib/render.ts) is shared by the live preview and the
+export, so the preview is exactly what you download.
+
+## License
+
+MIT
